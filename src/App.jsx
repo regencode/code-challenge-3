@@ -115,32 +115,35 @@ function App() {
         <button onClick={addTodo}>Add</button>
       </div>
       
-      {/* Issue 12: Inline styles (inconsistent dengan CSS file) */}
-      <div style={{ marginBottom: '20px', display: 'flex', gap: '10px' }}>
+      {/* Issue 12: Inline styles (inconsistent dengan CSS file) 
+          Use class for filter button container, conditional CSS class for consistency */}
+      <div className="filter-container">
         <button 
           onClick={() => setFilter('all')}
-          style={{ background: filter === 'all' ? '#28a745' : '#007bff' }}
+          className={ filter === 'all' && 'button-active'}
         >
           All
         </button>
         <button 
           onClick={() => setFilter('active')}
-          style={{ background: filter === 'active' ? '#28a745' : '#007bff' }}
+          className={ filter === 'active' && 'button-active'}
         >
           Active
         </button>
         <button 
           onClick={() => setFilter('completed')}
-          style={{ background: filter === 'completed' ? '#28a745' : '#007bff' }}
+          className={ filter === 'completed' && 'button-active'}
         >
           Completed
         </button>
       </div>
       
       <div className="todo-list">
-        {/* Issue 13: Tidak ada handling untuk empty state */}
-        {getFilteredTodos().map((todo) => (
+        {/* Issue 13: Tidak ada handling untuk empty state 
+            empty state defaults to empty array [] */}
+        {(getFilteredTodos() ?? []).map((todo) => (
           // Issue 14: Key menggunakan index bisa lebih baik dengan ID
+          // no change: key menggunakan id sudah guarantee uniqueness
           <div key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
             <input 
               type="checkbox"
