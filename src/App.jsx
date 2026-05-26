@@ -96,6 +96,7 @@ function App() {
   }
   
   // Issue 10: Inline event handler dengan arrow function (re-create setiap render)
+  // Todo Add button should use arrow function
   return (
     <div className="app">
       <h1>My Todo List</h1>
@@ -115,7 +116,7 @@ function App() {
           placeholder="What needs to be done?"
           aria-label='Enter your task to be added to todo list'
         />
-        <button onClick={addTodo}>Add</button>
+        <button onClick={() => addTodo()}>Add</button>
       </div>
       
       {/* Issue 12: Inline styles (inconsistent dengan CSS file) 
