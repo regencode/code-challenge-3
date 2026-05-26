@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 
 // Issue 1: Inline API key (security issue)
 // note: fixed with .env, but have to rotate the API_KEY
@@ -6,6 +6,7 @@ const API_KEY = import.meta.env.VITE_API_KEY
 
 function App() {
   // Issue 2: State management bisa lebih baik
+  // idea: menggunakan enum
   const [todos, setTodos] = useState([])
   const [input, setInput] = useState('')
   const [filter, setFilter] = useState('all')
@@ -78,7 +79,8 @@ function App() {
   }
   
   // Issue 8: Logic filtering yang bisa dipindah ke useMemo
-  const getFilteredTodos = () => {
+  // memorize on todos and filter state
+  const getFilteredTodos = useMemo(() => {
     if (filter === 'active') {
       return todos.filter(todo => !todo.completed)
     }
@@ -86,7 +88,7 @@ function App() {
       return todos.filter(todo => todo.completed)
     }
     return todos
-  }
+  }, [todos, filter])
   
   // Issue 9: Calculation yang tidak perlu di setiap render
   // skip: complexity O(2n), seharusnya tidak jadi masalah
@@ -125,19 +127,19 @@ function App() {
       <div className="filter-container">
         <button 
           onClick={() => setFilter('all')}
-          className={ filter === 'all' && 'button-active'}
+          className={ filter === 'all' ? 'button-active' : ''}
         >
           All
         </button>
         <button 
           onClick={() => setFilter('active')}
-          className={ filter === 'active' && 'button-active'}
+          className={ filter === 'active' ? 'button-active' : ''}
         >
           Active
         </button>
         <button 
           onClick={() => setFilter('completed')}
-          className={ filter === 'completed' && 'button-active'}
+          className={ filter === 'completed' ? 'button-active' : ''}
         >
           Completed
         </button>
@@ -146,7 +148,7 @@ function App() {
       <div className="todo-list">
         {/* Issue 13: Tidak ada handling untuk empty state 
             empty state defaults to empty array [] */}
-        {(getFilteredTodos() ?? []).map((todo) => (
+        {getFilteredTodos.map((todo) => (
           // Issue 14: Key menggunakan index bisa lebih baik dengan ID
           // no change: key menggunakan id sudah guarantee uniqueness
           <div key={todo.id} className={`todo-item ${todo.completed ? 'completed' : ''}`}>
