@@ -88,6 +88,7 @@ function App() {
   }
   
   // Issue 9: Calculation yang tidak perlu di setiap render
+  // skip: complexity O(2n), seharusnya tidak jadi masalah
   const stats = {
     total: todos.length,
     completed: todos.filter(t => t.completed).length,
@@ -99,7 +100,8 @@ function App() {
     <div className="app">
       <h1>My Todo List</h1>
       
-      {/* Issue 11: Tidak ada label untuk accessibility */}
+      {/* Issue 11: Tidak ada label untuk accessibility 
+          add aria-label for accessibility */}
       <div className="input-section">
         <input 
           type="text"
@@ -111,6 +113,7 @@ function App() {
             }
           }}
           placeholder="What needs to be done?"
+          aria-label='Enter your task to be added to todo list'
         />
         <button onClick={addTodo}>Add</button>
       </div>
