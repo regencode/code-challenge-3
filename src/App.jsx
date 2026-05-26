@@ -1,8 +1,8 @@
-import 'dotenv/config'
 import { useState, useEffect } from 'react'
 
 // Issue 1: Inline API key (security issue)
-const API_KEY = process.env.API_KEY
+// note: fixed with .env, but have to rotate the API_KEY
+const API_KEY = import.meta.env.VITE_API_KEY
 
 function App() {
   // Issue 2: State management bisa lebih baik
