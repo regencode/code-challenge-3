@@ -52,14 +52,28 @@ function App() {
   }
   
   // Issue 7: Tidak ada error handling
+  // check if todo.id exists before filtering/mapping
   const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id))
+    setTodos(todos.filter(todo => { 
+        if(!todo.id) {
+            alert("Warning: todo has no id")
+            return true; // do not filter
+        }
+        else return todo.id !== id
+    }))
   }
   
   const toggleTodo = (id) => {
-    setTodos(todos.map(todo => 
-      todo.id === id ? { ...todo, completed: !todo.completed } : todo
-    ))
+    if(todos.length > 0) {
+        setTodos(todos.map(todo => {
+            if(!todo.id) {
+                alert("Warning: todo has no id")
+                return todo; // do not change
+            }
+            else return todo.id === id ? { ...todo, completed: !todo.completed } : todo
+        }
+        ))
+    } 
   }
   
   // Issue 8: Logic filtering yang bisa dipindah ke useMemo
@@ -133,8 +147,9 @@ function App() {
               checked={todo.completed}
               onChange={() => toggleTodo(todo.id)}
             />
-            {/* Issue 15: Potential XSS jika text dari user input */}
-            <span dangerouslySetInnerHTML={{ __html: todo.text }} />
+            {/* Issue 15: Potential XSS jika text dari user input 
+                fix: just set todo.text between span element */}
+            <span>{todo.text}</span>
             <button 
               className="delete-btn"
               onClick={() => deleteTodo(todo.id)}
