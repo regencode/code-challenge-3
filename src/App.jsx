@@ -20,9 +20,10 @@ function App() {
   }, [])
   
   // Issue 4: useEffect yang terlalu sering run
+  // fixed: add dependency on "todos" state
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos))
-  })
+  }, [todos])
   
   // Issue 5: Function yang tidak di-memoize, re-create setiap render
   const addTodo = () => {
