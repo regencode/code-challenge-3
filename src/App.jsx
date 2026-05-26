@@ -53,8 +53,9 @@ function App() {
   
   // Issue 7: Tidak ada error handling
   // check if todo.id exists before filtering/mapping
+  // set todos to empty array if it is not array
   const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => { 
+    setTodos((Array.isArray(todos) ? todos : []).filter(todo => { 
         if(!todo.id) {
             alert("Warning: todo has no id")
             return true; // do not filter
@@ -65,7 +66,7 @@ function App() {
   
   const toggleTodo = (id) => {
     if(todos.length > 0) {
-        setTodos(todos.map(todo => {
+        setTodos((Array.isArray(todos) ? todos : []).map(todo => {
             if(!todo.id) {
                 alert("Warning: todo has no id")
                 return todo; // do not change
