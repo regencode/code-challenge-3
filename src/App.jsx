@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 // Issue 1: Inline API key (security issue)
 // note: fixed with .env, but have to rotate the API_KEY
@@ -20,8 +20,13 @@ function App() {
   }, [])
   
   // Issue 4: useEffect yang terlalu sering run
-  // fixed: add dependency on "todos" state
+  // update when todos list changed, skip initial page load
+  const isFirstRender = useRef(true)
   useEffect(() => {
+    if(isFirstRender.current) {
+        isFirstRender.current = false
+        return
+    }
     localStorage.setItem('todos', JSON.stringify(todos))
   }, [todos])
   
