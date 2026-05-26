@@ -11,6 +11,7 @@ function App() {
   const [filter, setFilter] = useState('all')
   
   // Issue 3: useEffect tanpa dependency array yang tepat
+  // load when initial page load only
   useEffect(() => {
     // Load from localStorage
     const saved = localStorage.getItem('todos')
@@ -38,8 +39,9 @@ function App() {
     }
     
     // Issue 6: Menggunakan Date.now() sebagai ID (bisa collision)
+    // use randomUUID for universal unique
     const newTodo = {
-      id: Date.now(),
+      id: crypto.randomUUID(),
       text: input,
       completed: false,
       createdAt: new Date().toISOString()
